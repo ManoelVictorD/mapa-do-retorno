@@ -138,9 +138,9 @@ try {
         }
       }
     }
-    await page.locator("#explorar").scrollIntoViewIfNeeded();
+    await page.locator("#mapa").scrollIntoViewIfNeeded();
     await page.waitForTimeout(250);
-    await page.screenshot({ path: join(saida, `${vp.nome}-explorar.png`) });
+    await page.screenshot({ path: join(saida, `${vp.nome}-mapa.png`) });
     await page.close();
     console.log(`visual ${vp.nome} (${vp.width}x${vp.height}): ${problemas.length} problema(s); screenshots em ${saida}`);
   }
