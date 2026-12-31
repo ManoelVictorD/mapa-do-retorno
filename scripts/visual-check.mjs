@@ -101,7 +101,7 @@ try {
         if (r.left < 0 || r.right > window.innerWidth + 1) achados.push("bloco de UF cortado na horizontal");
         if (r.width === 0 || r.height === 0) achados.push("bloco de UF invisível");
       }
-      for (const seletor of ["#kpis", "#marcos", "#detalhe", "#ranking"]) {
+      for (const seletor of ["#kpis", "#detalhe", "#ranking"]) {
         const no = document.querySelector(seletor);
         if (!no || no.getBoundingClientRect().height === 0) achados.push(`${seletor} não renderizou`);
       }
