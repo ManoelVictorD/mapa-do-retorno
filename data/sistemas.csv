@@ -1,0 +1,4 @@
+sistema;concessionaria;volume_estimado;aproximado;sentido;participacao_pct;fonte;data_fonte
+"Anhanguera-Bandeirantes";"CCR AutoBAn";2500000;sim;"sem dado";40.17;"Estimativa de cerca de 2,5 milhões de veículos reunida em 24/12/2026";"24/12/2026"
+"Dutra e Rio-Santos";"RioSP";2044468;nao;"sem dado";32.85;"RioSP, estimativa para o Natal de 2026 reunida em 24/12/2026";"24/12/2026"
+"Fernão Dias";"Arteris Fernão Dias";1679713;nao;"sem dado";26.99;"Estimativa da Fernão Dias para o Natal de 2026 reunida em 24/12/2026";"24/12/2026"

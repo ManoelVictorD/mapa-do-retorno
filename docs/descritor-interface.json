@@ -1,0 +1,37 @@
+{
+  "nome": "mapa-do-retorno",
+  "tipo_interface": "dashboard-rodoviario-abas",
+  "secoes": [
+    "capa-asfalto",
+    "abas-visoes",
+    "segmentacoes",
+    "kpis-ranking-mapa",
+    "comparativo-marcos",
+    "serie-dias-comparador",
+    "tabela-metodo"
+  ],
+  "header_nav": "abas-horizontais-fixas",
+  "cards": {
+    "geometria": "cartao-sinalizacao-borda-lateral",
+    "raio": "8px",
+    "sombra": "nenhuma",
+    "colunas": 4
+  },
+  "tipografia": {
+    "display": "Trebuchet MS",
+    "corpo": "Verdana",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "26px",
+    "container": "1120px"
+  },
+  "grafico": "ranking-barras-mapa-esquematico-serie-dias",
+  "rolagem": "abas-com-secoes",
+  "cores": [
+    "#1c2420",
+    "#f2ead8",
+    "#e3a008",
+    "#1f6f4a"
+  ]
+}

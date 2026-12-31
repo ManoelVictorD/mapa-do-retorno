@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "index.html",
+    "styles.css",
+    "src",
+    "observabilidade-ui.js"
+  ],
+  "maxBytes": 42000,
+  "nota": "medido 31/12/2026 no nascimento do lote 26/12: 39949 bytes dashboard completo; budget = medido +5% (ratchet)"
+}

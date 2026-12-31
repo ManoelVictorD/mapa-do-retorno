@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Retorno: volume estimado e pico do retorno do Natal por sistema rodoviário</title>
+<meta name="description" content="Dashboard do retorno do Natal de 2026: Dutra e Rio-Santos, Fernão Dias e Anhanguera-Bandeirantes com volume estimado, pico em 27 e 28/12, fonte e data. Sem previsão é sem dado, nunca livre.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Mapa do Retorno">
+<meta property="og:description" content="Cerca de 6,2 milhões de veículos estimados em três sistemas no Natal de 2026, pico domingo 27 e segunda 28/12. Sem dado nunca vira livre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/mapa-do-retorno/">
+<link rel="canonical" href="https://manoelvictord.github.io/mapa-do-retorno/">
+<meta name="theme-color" content="#1c2420">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mapa do Retorno","url":"https://manoelvictord.github.io/mapa-do-retorno/","description":"Dashboard do retorno do Natal por sistema rodoviário, com volume estimado, pico, fonte e data.","inLanguage":"pt-BR","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="capa">
+  <p class="capa-selo">Painel rodoviário · recorte de 24/12/2026 · fonte e data em cada número</p>
+  <h1>Mapa do <span>Retorno</span></h1>
+  <p class="capa-sub">O retorno do Natal concentra <strong>cerca de 6,2 milhões de veículos estimados</strong> em três sistemas, com <strong>pico no domingo 27/12 e na segunda 28/12</strong>. Este painel compara volume, participação e janela de pico sem inventar o que a fonte não publica: sem previsão por sentido ou horário, ele escreve <strong>sem dado</strong>, nunca livre.</p>
+  <p class="frescor" id="frescor-aviso" role="status">Recorte coletado em 24/12/2026, revisar até 14/01/2027.</p>
+  <p class="capa-fonte" id="hero-fonte">Fontes: RioSP, Fernão Dias, Anhanguera-Bandeirantes e PRF, reunidas na análise de 24/12/2026.</p>
+</header>
+<nav class="abas" aria-label="Visões do painel" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-aba="geral" id="aba-geral">Visão geral</button>
+  <button type="button" role="tab" aria-selected="false" data-aba="rodovias" id="aba-rodovias">Rodovias</button>
+  <button type="button" role="tab" aria-selected="false" data-aba="dias" id="aba-dias">Dias e horários</button>
+  <button type="button" role="tab" aria-selected="false" data-aba="tabela" id="aba-tabela">Tabela e método</button>
+</nav>
+<main id="conteudo">
+  <section class="secao filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Segmentações que cruzam tudo</h2>
+    <div class="campos">
+      <label>Sistema
+        <select id="filtro-sistema"><option value="todos">Todos os sistemas</option></select>
+      </label>
+      <label>Tipo de volume
+        <select id="filtro-tipo">
+          <option value="todos">Exato e aproximado</option>
+          <option value="exato">Só volume exato na fonte</option>
+          <option value="aproximado">Só cerca de</option>
+        </select>
+      </label>
+      <label>Buscar sistema ou concessionária
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: Fernão, RioSP">
+      </label>
+      <label>Ordenar tabela
+        <select id="ordenar">
+          <option value="volume-desc">Maior volume</option>
+          <option value="volume-asc">Menor volume</option>
+          <option value="rotulo-asc">Nome A a Z</option>
+        </select>
+      </label>
+    </div>
+    <p id="filtro-erro" class="erro" role="alert" hidden></p>
+    <div id="resultado" aria-live="polite" aria-busy="true">
+      <div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton" aria-hidden="true"></div><p>Carregando o recorte do retorno…</p></div>
+    </div>
+  </section>
+
+  <section class="secao painel-aba" data-painel="geral" aria-labelledby="titulo-geral">
+    <h2 id="titulo-geral">Visão geral: onde o retorno aperta</h2>
+    <div id="kpis" class="kpis"></div>
+    <h3>Ranking e distribuição do volume conhecido</h3>
+    <div id="ranking" class="ranking"></div>
+    <h3>Mapa esquemático dos sistemas</h3>
+    <p class="secao-intro">Esquema de posição relativa, não mapa geográfico de navegação. Toque num sistema para abrir o detalhe.</p>
+    <div id="mapa" class="mapa" role="group" aria-label="Mapa esquemático: Anhanguera-Bandeirantes, Fernão Dias e Dutra e Rio-Santos"></div>
+    <article id="detalhe" class="detalhe" aria-live="polite"></article>
+  </section>
+
+  <section class="secao painel-aba" data-painel="rodovias" aria-labelledby="titulo-rodovias" hidden>
+    <h2 id="titulo-rodovias">Rodovias comparadas</h2>
+    <p class="secao-intro">Comparativo direto entre sistemas. Sentido não publicado no recorte aparece como sem dado.</p>
+    <div id="comparativo" class="comparativo"></div>
+    <h3>Linha do tempo do recorte</h3>
+    <div id="marcos" class="marcos"></div>
+    <p class="mapa-nota" id="ultimo-marco"></p>
+  </section>
+
+  <section class="secao painel-aba" data-painel="dias" aria-labelledby="titulo-dias" hidden>
+    <h2 id="titulo-dias">Dias e horários: pico conhecido, resto sem dado</h2>
+    <p class="secao-intro">Série de 23 a 28/12 com pico e Operação Natal da PRF. Volume por dia não publicado: a barra marca presença no recorte, não volume inventado.</p>
+    <div id="serie" class="serie"></div>
+    <label class="rotulo-bloco" for="comparar-dia">Comparador de dia de saída</label>
+    <select id="comparar-dia"></select>
+    <p id="comparador" class="comparador" aria-live="polite"></p>
+    <h3>Sua consulta local</h3>
+    <p class="secao-intro">Cole CSV <code>sistema;data</code>. Lido só no navegador.</p>
+    <label class="rotulo-bloco" for="csv-texto">Consultas em CSV</label>
+    <textarea id="csv-texto" rows="4" spellcheck="false" placeholder="sistema;data&#10;fernao-dias;2026-12-27&#10;dutra-rio-santos;28/12/2026"></textarea>
+    <div class="acoes">
+      <button type="button" id="btn-importar">Cruzar com o recorte</button>
+      <label class="botao-arquivo">Importar arquivo CSV<input id="csv-arquivo" type="file" accept=".csv,text/csv" hidden></label>
+      <span id="csv-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: suas consultas">
+      <table id="tabela-importados"><thead><tr><th scope="col">Sistema</th><th scope="col">Data</th><th scope="col">Leitura</th></tr></thead>
+      <tbody><tr><td colspan="3" class="vazio" data-estado="vazio">Nenhuma consulta cruzada ainda. Cole um CSV para ver a leitura.</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="secao painel-aba" data-painel="tabela" aria-labelledby="titulo-tabela" hidden>
+    <h2 id="titulo-tabela">Tabela detalhada, qualidade e método</h2>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: sistemas, volume, participação e fonte">
+      <table id="tabela-sistemas"><thead><tr>
+        <th scope="col">Posição</th><th scope="col">Sistema</th><th scope="col">Volume estimado</th><th scope="col">Participação</th><th scope="col">Sentido</th><th scope="col">Fonte</th><th scope="col">Detalhe</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <div class="acoes">
+      <button type="button" id="btn-copiar">Copiar resumo do filtro</button>
+      <button type="button" id="btn-csv">Baixar CSV do filtro</button>
+      <span id="acao-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <p class="aviso" id="aviso"></p>
+    <h3>Qualidade, frescor e metodologia</h3>
+    <div id="qualidade" class="qualidade"></div>
+    <ul class="checklist" id="checklist">
+      <li>Volume é estimativa do período, não contagem ao vivo.</li>
+      <li>Valor com cerca de entra marcado como aproximado.</li>
+      <li>Sem sentido, sem dia e sem horário publicados: sem dado, nunca livre.</li>
+      <li>Confira concessionária e PRF antes de sair.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p id="fontes"></p>
+  <p>Mapa do Retorno: painel aberto e gratuito. Código e dados em <a href="https://github.com/ManoelVictorD/mapa-do-retorno">github.com/ManoelVictorD/mapa-do-retorno</a>.</p>
+</footer>
+<script type="module" src="src/app.mjs"></script>
+<script src="sw-register.js" defer></script>
+</body>
+</html>
