@@ -2,7 +2,7 @@
   "description": "Dashboard completo do retorno do Natal de 2026 por sistema rodoviário: volume estimado, ranking, distribuição, mapa esquemático, série de dias, pico em 27 e 28/12, tabela ordenável e exportável, fonte e data. Sem previsão é sem dado, nunca livre.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "axe-core": "4.10.3",
+    "axe-core": "4.14.1",
     "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.55.0",
