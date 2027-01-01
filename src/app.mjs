@@ -31,9 +31,8 @@ function render(){
   const rank=$("ranking");rank.replaceChildren();
   for(const s of r){
     const linha=el("button","rank-linha");linha.type="button";
-    linha.setAttribute("aria-label",`${s.posicao}º ${s.rotulo}, ${formatarValor(s.volume,s.aproximado)} veículos, ${formatarPct(s.participacao)}. Abrir detalhe.`);
     const barra=el("span","barra");const fill=el("span","barra-fill");fill.style.width=(fracaoBarra(s.volume,teto)*100)+"%";barra.append(fill);
-    linha.append(el("strong","",`${s.posicao}. ${s.rotulo}`),barra,el("span","",`${formatarValor(s.volume,s.aproximado)} · ${formatarPct(s.participacao)}`));
+    linha.append(el("strong","",`${s.posicao}. ${s.rotulo}`),barra,el("span","",`${formatarValor(s.volume,s.aproximado)} · ${formatarPct(s.participacao)}`),el("span","sr-only","Abrir detalhe."));
     linha.addEventListener("click",()=>detalhe(s));rank.append(linha);
   }
   // mapa
